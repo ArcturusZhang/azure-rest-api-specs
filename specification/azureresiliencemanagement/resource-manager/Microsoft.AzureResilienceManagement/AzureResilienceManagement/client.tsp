@@ -153,6 +153,14 @@ using TypeSpec.Versioning;
   azureLocation[],
   "csharp"
 );
+@@alternateType(ProtectedItemDetails.location, azureLocation, "csharp");
+@@alternateType(
+  ProtectedItemDetails.recoveryLocations,
+  azureLocation[],
+  "csharp"
+);
+@@alternateType(TargetEnvironment.targetLocations, azureLocation[], "csharp");
+@@alternateType(TargetScope.location, azureLocation, "csharp");
 @@clientName(
   ForceInclusionAndUpdate,
   "DrillResourceForceInclusionState",
@@ -255,8 +263,30 @@ using TypeSpec.Versioning;
   "csharp"
 );
 @@clientName(
+  GoalAssignmentProperties.requireRegionalResiliency,
+  "IsRegionalResiliencyRequired",
+  "csharp"
+);
+@@clientName(
   UnifiedResilienceItemGoalRequirement.required,
   "IsZonalResiliencyRequired",
+  "csharp"
+);
+
+// Give the flattened regional goal its own C# name without changing the wire model.
+@added(Versions.v2026_10_31_preview)
+@doc("Definition of a regional resilience goal requirement copied from the goal assignment.")
+model UnifiedResilienceItemRegionalGoalRequirement
+  is UnifiedResilienceItemGoalRequirement;
+
+@@clientName(
+  UnifiedResilienceItemRegionalGoalRequirement.required,
+  "IsRegionalResiliencyRequired",
+  "csharp"
+);
+@@alternateType(
+  GoalsData.regionalResiliency,
+  UnifiedResilienceItemRegionalGoalRequirement,
   "csharp"
 );
 
