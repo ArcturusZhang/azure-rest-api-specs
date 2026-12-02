@@ -273,20 +273,11 @@ using TypeSpec.Versioning;
   "csharp"
 );
 
-// Give the flattened regional goal its own C# name without changing the wire model.
-@added(Versions.v2026_10_31_preview)
-@doc("Definition of a regional resilience goal requirement copied from the goal assignment.")
-model UnifiedResilienceItemRegionalGoalRequirement
-  is UnifiedResilienceItemGoalRequirement;
-
-@@clientName(
-  UnifiedResilienceItemRegionalGoalRequirement.required,
-  "IsRegionalResiliencyRequired",
-  "csharp"
-);
-@@alternateType(
-  GoalsData.regionalResiliency,
-  UnifiedResilienceItemRegionalGoalRequirement,
+// The SDK preserves its flattened compatibility getters over these distinct objects.
+@@clientOption(
+  UnifiedResilienceItemGoalRequirement,
+  "disable-safe-flatten",
+  true,
   "csharp"
 );
 
@@ -384,4 +375,10 @@ model RecoveryConfigProfileUpdate {
   Microsoft.AzureResilienceManagement.RecoveryConfigProfiles.update::parameters.properties,
   RecoveryConfigProfileUpdate,
   "javascript"
+);
+
+@@alternateType(
+  Microsoft.AzureResilienceManagement.RecoveryConfigProfiles.update::parameters.properties,
+  RecoveryConfigProfileUpdate,
+  "csharp"
 );
